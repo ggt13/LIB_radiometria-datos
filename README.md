@@ -1,0 +1,47 @@
+# Datos de *Radiometría para ingeniería* (Vol. 4)
+
+Conjuntos de datos que usa el libro *Radiometría para ingeniería: de la fuente al detector* (M. Strojnik y G. García Torales). Se publican en acceso abierto, con DOI de Zenodo, como dice el prólogo del libro.
+
+## Contenido
+
+| Carpeta | Archivo | Qué contiene | Dónde se usa |
+|---|---|---|---|
+| `cie/` | `V_lambda_10nm.csv` | Funciones de eficiencia luminosa CIE fotópica y escotópica (380–780 nm, pasos de 10 nm) | Cap. 3 (fig. 3.3), apéndice A.2 |
+| `sinteticos/P01_sol_estenopo/` | `imagen_sintetica_p1mm.csv` | Imagen sintética del Sol tras un estenopo de 1 mm (matriz 628 × 628, píxel de 0.05 mm) | Práctica 1 (cap. 2) |
+| `sinteticos/P02_coseno/` | `respuesta_angular_sintetica.csv` | Respuesta angular de un detector con ventana de vidrio, con error de cero de 1° y ruido | Práctica 2 (cap. 3) |
+| `sinteticos/P03_disco/` | `irradiancia_eje_sintetica.csv` | Señal en el eje de un disco lambertiano, de 10 a 500 mm | Práctica 3 (cap. 4) |
+| `ejemplos/` | `cap04_*.csv` | Tablas que respaldan ejemplos y tablas del cap. 4 | Cap. 4 |
+| `medidos/` | (vacía) | Datos de referencia medidos por los autores | Prácticas 1–12 |
+| `generadores/` | `generar_datos.py` | Programa que produce todos los archivos anteriores con semillas fijas | — |
+
+## Formato
+
+- Archivos CSV en UTF-8, separados por comas y con punto decimal.
+- Las líneas que empiezan con `#` documentan el modelo, los parámetros, la semilla, las unidades de cada columna y la fecha. Se leen con cualquier programa:
+  - Octave/MATLAB: `readmatrix('archivo.csv','CommentStyle','#')` o `dlmread` saltando las líneas de comentario.
+  - Hoja de cálculo: importar ignorando las líneas con `#`.
+  - LabVIEW: *Read Delimited Spreadsheet* después de quitar el encabezado.
+- Cada columna lleva su incertidumbre estándar (`u_…`) cuando aplica.
+- Los datos medidos usarán el formato común de la serie: `t_s, magnitud, valor, unidad, u`.
+
+## Datos sintéticos y datos medidos
+
+Cada práctica del libro se valida primero con datos sintéticos de parámetros conocidos. Así se comprueba que el procesamiento recupera esos parámetros sin sesgo antes de aplicarlo a una medición. Los archivos de `sinteticos/` son la versión de referencia: todos los lectores trabajan con los mismos números, y los resultados esperados vienen en el encabezado de cada archivo. Los scripts de las prácticas que acompañan al libro (MATLAB/Octave) generan datos estadísticamente equivalentes con otras semillas.
+
+La carpeta `medidos/` recibirá los datos de referencia que midan los autores con el radiómetro del libro, con fecha, condiciones e incertidumbre.
+
+## Reproducibilidad
+
+```
+cd generadores
+python3 generar_datos.py
+```
+
+Requiere Python 3 con numpy y scipy. El resultado es idéntico en cualquier máquina porque las semillas son fijas.
+
+## Licencia y cita
+
+- Datos: Creative Commons Atribución 4.0 Internacional (CC BY 4.0), archivo `LICENSE`.
+- Programas (`generadores/`): licencia MIT, archivo `generadores/LICENSE`.
+- La tabla CIE se reproduce con fines académicos; en la edición se citará la norma correspondiente.
+- Cita: ver `CITATION.cff`. El DOI de Zenodo que agrupa todas las versiones aparecerá aquí después de la primera publicación.

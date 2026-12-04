@@ -1,0 +1,8 @@
+# Cap. 4, ejemplo «Dos lámparas sobre una mesa»: lámparas isotrópicas de 100 W (I = 7.96 W/sr) a h = 2.5 m, separación s.
+# columnas: s_m [m], E_centro [W/m^2], E_bajo_lampara [W/m^2], cociente [1]
+# fecha: 2026-12-03
+s_m,E_centro,E_bajo_lampara,cociente
+2.0,2.038,1.879,1.084
+3.0,1.606,1.607,0.999
+4.0,1.212,1.463,0.829
+5.0,0.900,1.387,0.649

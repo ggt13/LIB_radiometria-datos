@@ -1,0 +1,10 @@
+# Cap. 4, tabla 4.1: error de la aproximación de fuente puntual en el eje de un disco lambertiano.
+# error = (a/b)^2 ; b/D = 1/(2 a/b).
+# columnas: a_sobre_b [1], b_sobre_D [1], error_rel [1]
+# fecha: 2026-12-03
+a_sobre_b,b_sobre_D,error_rel
+1.00,0.5,1.0000
+0.50,1.0,0.2500
+0.20,2.5,0.0400
+0.10,5.0,0.0100
+0.05,10.0,0.0025

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Si usa estos datos, cítelos así."
+title: "Datos de Radiometría para ingeniería (Vol. 4): conjuntos sintéticos, tablas CIE y datos de referencia"
+type: dataset
+authors:
+  - family-names: Strojnik
+    given-names: Marija
+    affiliation: "Centro de Investigaciones en Óptica"
+  - family-names: García Torales
+    given-names: Guillermo
+    affiliation: "Universidad de Guadalajara"
+version: "1.0.0"
+date-released: "2026-12-03"
+license: CC-BY-4.0
+keywords: [radiometría, fotometría, datos sintéticos, enseñanza de la óptica, medición]
+# doi: (se asigna al publicar en Zenodo)
