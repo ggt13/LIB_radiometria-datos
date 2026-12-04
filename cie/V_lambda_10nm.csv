@@ -2,7 +2,7 @@
 # Pasos de 10 nm. Usadas en: cap. 3 (figura 3.3), apéndice A.2.
 # Eficacias: K = 683 lm/W * V ; Kp = 1700 lm/W * Vp (aprox.).
 # Fuente de los valores: tablas CIE (ver CIE S 017 e ISO 23539/CIE S 010). Transcritos del material de M. Strojnik y cotejados.
-# Pendiente: sustituir por la tabla oficial CIE en pasos de 1 o 5 nm (360-830 nm).
+# V oficial de la CIE en pasos de 5 nm: ver V_lambda_5nm.csv (este archivo se conserva por compatibilidad).
 # columnas: lambda_nm [nm], V [1], Vp [1]
 # fecha: 2026-12-03
 lambda_nm,V,Vp

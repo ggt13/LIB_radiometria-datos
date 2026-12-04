@@ -40,9 +40,43 @@ escribe_csv('cie/V_lambda_10nm.csv',
    'Pasos de 10 nm. Usadas en: cap. 3 (figura 3.3), apéndice A.2.',
    'Eficacias: K = 683 lm/W * V ; Kp = 1700 lm/W * Vp (aprox.).',
    'Fuente de los valores: tablas CIE (ver CIE S 017 e ISO 23539/CIE S 010). Transcritos del material de M. Strojnik y cotejados.',
-   'Pendiente: sustituir por la tabla oficial CIE en pasos de 1 o 5 nm (360-830 nm).',
+   'V oficial de la CIE en pasos de 5 nm: ver V_lambda_5nm.csv (este archivo se conserva por compatibilidad).',
    'columnas: lambda_nm [nm], V [1], Vp [1]', 'fecha: '+FECHA],
   ['lambda_nm','V','Vp'], V, ['%d','%.6g','%.6g'])
+
+# ---------------------------------------------------------------- V(lambda) oficial CIE, pasos de 5 nm
+# Fuente: CIE 018:2019, Tabla 6 (CIE 1931 colour-matching functions, 2 degree observer, 1 nm),
+# archivo original sin modificar en cie/CIE_xyz_1931_2deg.csv (md5 17cca777db64b17170f06f67ce9d3ab7),
+# DOI 10.25039/CIE.DS.xvudnb9b. Por definición, y_bar(lambda) = V(lambda) (CIE 1924).
+cie = np.loadtxt(os.path.join(RAIZ, 'cie', 'CIE_xyz_1931_2deg.csv'), delimiter=',')
+l5 = np.arange(360, 831, 5)
+V5 = np.array([cie[cie[:, 0] == l, 2][0] for l in l5])
+vp10 = {int(r[0]): r[2] for r in V}                     # V'(lambda) de 10 nm (CIE 1951, tabla anterior)
+Vp5 = np.array([vp10.get(int(l), np.nan) if l % 10 == 0 else np.nan for l in l5])
+escribe_csv('cie/V_lambda_5nm.csv',
+  ['Funciones de eficiencia luminosa espectral CIE en pasos de 5 nm.',
+   'V(lambda): fotópica CIE 1924 = y_bar del observador colorimétrico CIE 1931 de 2 grados, de 360 a 830 nm,',
+   'tomada sin redondear del archivo oficial CIE_xyz_1931_2deg.csv (CIE 018:2019, Tabla 6; DOI 10.25039/CIE.DS.xvudnb9b).',
+   'Vp(lambda): escotópica CIE 1951, de 380 a 780 nm, solo en múltiplos de 10 nm (nan en los demás); pendiente la tabla oficial de 1 nm',
+   '(CIE 018:2019, Tabla 2; archivo CIE_sle_scotopic.csv).',
+   'Usadas en: cap. 3 (figura 3.3), apéndice A.2 (tabla A.2). Eficacias: K = 683 lm/W * V ; Kp = 1700 lm/W * Vp (aprox.).',
+   'columnas: lambda_nm [nm], V [1], Vp [1]', 'fecha: 2026-12-04'],
+  ['lambda_nm','V','Vp'], np.column_stack([l5, V5, Vp5]), ['%d','%.7g','%.6g'])
+# tabla LaTeX del apéndice (tres bloques de columnas)
+def fmt(x):
+    if np.isnan(x): return ''
+    return '\\num{%s}' % ('%.4g' % x)
+n = len(l5); k = int(np.ceil(n/3)); filas = []
+for i in range(k):
+    celdas = []
+    for j in range(3):
+        m = i + j*k
+        celdas += [str(l5[m]), fmt(V5[m]), fmt(Vp5[m])] if m < n else ['', '', '']
+    filas.append(' & '.join(celdas) + r'\\')
+with open(os.path.join(RAIZ, '..', 'apendices', 'tabla-Vlambda.tex'), 'w', encoding='utf-8') as f:
+    f.write('% Generado por datos/generadores/generar_datos.py desde datos/cie/V_lambda_5nm.csv; no editar a mano.\n')
+    f.write('\n'.join(filas) + '\n')
+print('escrito V 5 nm')
 
 # ---------------------------------------------------------------- P1 Sol con estenopo
 def p01(p_mm=1.0, delta_deg=0.533, L=2.0, px=0.05, ruido=0.02, semilla=11):
