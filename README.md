@@ -1,5 +1,7 @@
 # Datos de *Radiometría para ingeniería* (Vol. 4)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24811390.svg)](https://doi.org/10.5281/zenodo.24811390)
+
 Conjuntos de datos que usa el libro *Radiometría para ingeniería: de la fuente al detector* (M. Strojnik y G. García Torales). Se publican en acceso abierto, con DOI de Zenodo, como dice el prólogo del libro.
 
 ## Contenido
@@ -44,4 +46,4 @@ Requiere Python 3 con numpy y scipy. El resultado es idéntico en cualquier máq
 - Datos: Creative Commons Atribución 4.0 Internacional (CC BY 4.0), archivo `LICENSE`.
 - Programas (`generadores/`): licencia MIT, archivo `generadores/LICENSE`.
 - La tabla CIE se reproduce con fines académicos; en la edición se citará la norma correspondiente.
-- Cita: ver `CITATION.cff`. El DOI de Zenodo que agrupa todas las versiones aparecerá aquí después de la primera publicación.
+- Cita: ver `CITATION.cff`. DOI de todas las versiones: [10.5281/zenodo.24811390](https://doi.org/10.5281/zenodo.24811390).
