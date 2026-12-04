@@ -73,14 +73,15 @@ rng = np.random.default_rng(22)
 th = np.arange(-85, 86, 5.0); th0 = 1.0
 S = np.cos(np.radians(th-th0))*tau_fresnel(th-th0)/tau_fresnel(0)
 S = S*(1+0.005*rng.standard_normal(th.size))
-# f2 de referencia, sin ruido ni error de cero
-tt = np.linspace(0, 85, 8501); f = tau_fresnel(tt)/tau_fresnel(0)
-w = np.sin(2*np.radians(tt)); f2 = np.trapezoid(np.abs(f-1)*w, tt)/np.trapezoid(w, tt)
+# f2 de referencia (ISO/CIE 19476, 5.5.3), sin ruido ni error de cero:
+# f(theta) = S/(S0 cos theta) - 1;  f2 = integral de 0 a 85 grados de |f| sin(2 theta) d(theta), theta en radianes
+tt = np.linspace(0, 85, 8501); f = tau_fresnel(tt)/tau_fresnel(0) - 1
+w = np.sin(2*np.radians(tt)); f2 = np.trapezoid(np.abs(f)*w, np.radians(tt))
 escribe_csv('sinteticos/P02_coseno/respuesta_angular_sintetica.csv',
   ['Práctica 2: respuesta angular sintética de un detector con ventana de vidrio (n = 1.5), normalizada a S(0) = 1.',
    'Modelo: S(theta) = cos(theta - theta0) * tau_Fresnel(theta - theta0)/tau_Fresnel(0), luz no polarizada.',
    'Perturbaciones: error de cero theta0 = +1.0 grados; ruido relativo 0.5 % (semilla 22).',
-   f'Índice f2 sin perturbaciones (de 0 a 85 grados): {100*f2:.2f} %.',
+   f'Índice f2 (ISO/CIE 19476) sin perturbaciones, de 0 a 85 grados: {100*f2:.2f} %.',
    'columnas: theta_grados [grados], S_rel [1], u_S_rel [1]', 'fecha: '+FECHA],
   ['theta_grados','S_rel','u_S_rel'], np.column_stack([th, S, 0.005*np.abs(S)]), ['%.1f','%.5f','%.5f'])
 

@@ -1,7 +1,7 @@
 # Práctica 2: respuesta angular sintética de un detector con ventana de vidrio (n = 1.5), normalizada a S(0) = 1.
 # Modelo: S(theta) = cos(theta - theta0) * tau_Fresnel(theta - theta0)/tau_Fresnel(0), luz no polarizada.
 # Perturbaciones: error de cero theta0 = +1.0 grados; ruido relativo 0.5 % (semilla 22).
-# Índice f2 sin perturbaciones (de 0 a 85 grados): 4.89 %.
+# Índice f2 (ISO/CIE 19476) sin perturbaciones, de 0 a 85 grados: 4.85 %.
 # columnas: theta_grados [grados], S_rel [1], u_S_rel [1]
 # fecha: 2026-12-03
 theta_grados,S_rel,u_S_rel
