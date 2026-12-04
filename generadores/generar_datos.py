@@ -51,14 +51,15 @@ escribe_csv('cie/V_lambda_10nm.csv',
 cie = np.loadtxt(os.path.join(RAIZ, 'cie', 'CIE_xyz_1931_2deg.csv'), delimiter=',')
 l5 = np.arange(360, 831, 5)
 V5 = np.array([cie[cie[:, 0] == l, 2][0] for l in l5])
-vp10 = {int(r[0]): r[2] for r in V}                     # V'(lambda) de 10 nm (CIE 1951, tabla anterior)
-Vp5 = np.array([vp10.get(int(l), np.nan) if l % 10 == 0 else np.nan for l in l5])
+# V'(lambda): archivo oficial cie/CIE_sle_scotopic.csv (CIE 018:2019, Tabla 2; md5 3e45714a429d02e5d1f2a752226d7698), 380-780 nm
+sco = np.loadtxt(os.path.join(RAIZ, 'cie', 'CIE_sle_scotopic.csv'), delimiter=',')
+Vp5 = np.array([sco[sco[:, 0] == l, 1][0] if 380 <= l <= 780 else np.nan for l in l5])
 escribe_csv('cie/V_lambda_5nm.csv',
   ['Funciones de eficiencia luminosa espectral CIE en pasos de 5 nm.',
    'V(lambda): fotópica CIE 1924 = y_bar del observador colorimétrico CIE 1931 de 2 grados, de 360 a 830 nm,',
    'tomada sin redondear del archivo oficial CIE_xyz_1931_2deg.csv (CIE 018:2019, Tabla 6; DOI 10.25039/CIE.DS.xvudnb9b).',
-   'Vp(lambda): escotópica CIE 1951, de 380 a 780 nm, solo en múltiplos de 10 nm (nan en los demás); pendiente la tabla oficial de 1 nm',
-   '(CIE 018:2019, Tabla 2; archivo CIE_sle_scotopic.csv).',
+   'Vp(lambda): escotópica CIE 1951, de 380 a 780 nm (nan fuera de ese intervalo), tomada sin redondear del archivo oficial',
+   'CIE_sle_scotopic.csv (CIE 018:2019, Tabla 2).',
    'Usadas en: cap. 3 (figura 3.3), apéndice A.2 (tabla A.2). Eficacias: K = 683 lm/W * V ; Kp = 1700 lm/W * Vp (aprox.).',
    'columnas: lambda_nm [nm], V [1], Vp [1]', 'fecha: 2026-12-04'],
   ['lambda_nm','V','Vp'], np.column_stack([l5, V5, Vp5]), ['%d','%.7g','%.6g'])

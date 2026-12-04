@@ -8,8 +8,9 @@ Conjuntos de datos que usa el libro *Radiometría para ingeniería: de la fuente
 
 | Carpeta | Archivo | Qué contiene | Dónde se usa |
 |---|---|---|---|
-| `cie/` | `V_lambda_5nm.csv` | V(λ) oficial CIE de 360 a 830 nm en pasos de 5 nm (= ȳ del observador CIE 1931 de 2°); V′(λ) de 380 a 780 nm en pasos de 10 nm | Cap. 3 (fig. 3.3), apéndice A.2 (tabla A.1) |
+| `cie/` | `V_lambda_5nm.csv` | V(λ) oficial CIE de 360 a 830 nm en pasos de 5 nm (= ȳ del observador CIE 1931 de 2°); V′(λ) oficial de 380 a 780 nm en pasos de 5 nm | Cap. 3 (fig. 3.3), apéndice A.2 (tabla A.1) |
 | `cie/` | `CIE_xyz_1931_2deg.csv` | Archivo oficial de la CIE, sin modificar: funciones de igualación de color CIE 1931, 2°, pasos de 1 nm (CIE 018:2019, Tabla 6; DOI [10.25039/CIE.DS.xvudnb9b](https://doi.org/10.25039/CIE.DS.xvudnb9b); md5 17cca777db64b17170f06f67ce9d3ab7). Se cita a la CIE como fuente | Origen de V(λ) |
+| `cie/` | `CIE_sle_scotopic.csv` | Archivo oficial de la CIE, sin modificar: eficiencia luminosa escotópica V′(λ), 380–780 nm, pasos de 1 nm (CIE 018:2019, Tabla 2; md5 3e45714a429d02e5d1f2a752226d7698) | Origen de V′(λ) |
 | `cie/` | `V_lambda_10nm.csv` | Versión anterior en pasos de 10 nm (380–780 nm), conservada por compatibilidad | — |
 | `sinteticos/P01_sol_estenopo/` | `imagen_sintetica_p1mm.csv` | Imagen sintética del Sol tras un estenopo de 1 mm (matriz 628 × 628, píxel de 0.05 mm) | Práctica 1 (cap. 2) |
 | `sinteticos/P02_coseno/` | `respuesta_angular_sintetica.csv` | Respuesta angular de un detector con ventana de vidrio, con error de cero de 1° y ruido | Práctica 2 (cap. 3) |
