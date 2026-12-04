@@ -9,8 +9,8 @@ authors:
   - family-names: García Torales
     given-names: Guillermo
     affiliation: "Universidad de Guadalajara"
-version: "1.0.0"
-date-released: "2026-12-03"
+version: "1.0.1"
+date-released: "2026-12-04"
 license: CC-BY-4.0
 keywords: [radiometría, fotometría, datos sintéticos, enseñanza de la óptica, medición]
 doi: 10.5281/zenodo.24811390
