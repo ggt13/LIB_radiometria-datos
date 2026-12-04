@@ -13,6 +13,6 @@ version: "1.0.1"
 date-released: "2026-12-04"
 license: CC-BY-4.0
 keywords: [radiometría, fotometría, datos sintéticos, enseñanza de la óptica, medición]
-doi: 10.5281/zenodo.24811390
+doi: 10.5281/zenodo.24811389
 repository-code: "https://github.com/ggt13/LIB_radiometria-datos"
 abstract: "Conjuntos de datos del libro Radiometría para ingeniería: de la fuente al detector (M. Strojnik y G. García Torales): datos sintéticos de las prácticas 1 a 3, funciones CIE V(λ) y V′(λ), tablas de ejemplos del capítulo 4 y el programa que genera todo con semillas fijas. Datos: CC BY 4.0. Programas: MIT."
